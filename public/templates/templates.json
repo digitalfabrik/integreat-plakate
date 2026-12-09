@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "frag-integreat-blau",
+    "name": "Frag Integreat (blau)",
+    "description": "A4 mit QR-Code",
+    "file": "Frag-Integreat-Blau.pdf",
+    "preview": "Frag-Integreat-Blau.png",
+    "label": "QR-Code",
+    "logo": { "x": 133.45, "y": 148.5, "width": 55.26, "height": 54.65 }
+  },
+  {
+    "id": "frag-integreat-gelb",
+    "name": "Frag Integreat (gelb)",
+    "description": "A4 mit QR-Code",
+    "file": "Frag-Integreat-Gelb.pdf",
+    "preview": "Frag-Integreat-Gelb.png",
+    "label": "QR-Code",
+    "logo": { "x": 133.45, "y": 148.5, "width": 55.26, "height": 54.65 }
+  }
+]

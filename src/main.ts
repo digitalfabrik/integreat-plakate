@@ -11,6 +11,8 @@ type PosterConfig = {
   description?: string
   file: string
   preview?: string
+  // What the uploaded image is called in the UI, e.g. "QR-Code"
+  label?: string
   logo: { page?: number; x: number; y: number; width: number; height: number }
 }
 
@@ -107,7 +109,7 @@ const renderGallery = (posters: PosterConfig[]) => {
   )
   app.replaceChildren(
     el('h1', {}, '1. Plakat auswählen'),
-    el('p', {}, 'Wählen Sie ein Plakat aus. Im nächsten Schritt fügen Sie das Logo Ihrer Kommune ein.'),
+    el('p', {}, 'Wählen Sie ein Plakat aus. Im nächsten Schritt fügen Sie Ihr Logo oder Ihren QR-Code ein.'),
     el('ul', { className: 'gallery' }, ...cards),
   )
 }
@@ -118,13 +120,15 @@ const renderEditor = async (poster: PosterConfig) => {
   const fileInput = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/svg+xml,image/webp', id: 'logo' })
   const downloadButton = el('button', { type: 'button', disabled: true }, 'PDF herunterladen')
 
+  const label = poster.label ?? 'Logo'
+
   app.replaceChildren(
     el('p', {}, el('a', { href: '#/' }, '← Anderes Plakat auswählen')),
-    el('h1', {}, `2. Logo einfügen: ${poster.name}`),
+    el('h1', {}, `2. ${label} einfügen: ${poster.name}`),
     el(
       'div',
       { className: 'controls' },
-      el('label', { htmlFor: 'logo' }, 'Logo (PNG, JPG oder SVG)'),
+      el('label', { htmlFor: 'logo' }, `${label} (PNG, JPG oder SVG)`),
       fileInput,
       downloadButton,
       status,
@@ -157,7 +161,7 @@ const renderEditor = async (poster: PosterConfig) => {
     if (!file || !form) {
       return
     }
-    status.textContent = 'Logo wird verarbeitet …'
+    status.textContent = 'Bild wird verarbeitet …'
     try {
       form.setInputs([{ [LOGO_FIELD]: await normalizeLogo(file) }])
       downloadButton.disabled = false

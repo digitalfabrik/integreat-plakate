@@ -32,6 +32,7 @@ npm run build   # static build in dist/
    ```
 
    - `id` is used in the URL (`/#/willkommen-a3`) and as the download file name. Do not change it once published.
+   - `label` is optional and names the uploaded image in the UI, e.g. `"QR-Code"`. Defaults to `"Logo"`.
    - `logo` is the box for the logo in **millimeters from the top left corner** of the page. `page` is optional and
      defaults to 1. The logo is scaled to fit into the box while keeping its aspect ratio, and centered.
 
