@@ -36,6 +36,7 @@ npm run build   # static build in dist/
    - `logo` is the box for the logo in **millimeters from the top left corner** of the page. `page` is optional and
      defaults to 1. The logo is scaled to fit into the box while keeping its aspect ratio, and centered.
 
-3. Check the result with `npm run dev` and push to `main`. The server deploys new commits every night.
+3. Check the result with `npm run dev` and push to `main`. Renovate then opens a pull request in df-salt; the server
+   deploys it the night after it is merged.
 
 Logos can be PNG, JPEG, SVG or WebP. They are converted to PNG with at most 3000 px on the longest edge.
